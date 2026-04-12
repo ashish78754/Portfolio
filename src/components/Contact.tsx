@@ -81,12 +81,12 @@ const Contact: React.FC = () => {
   const socialLinks = [
     {
       icon: Linkedin,
-      href: 'https://www.linkedin.com/in/ashish-kumar-b5576827a',
+      href: 'https://www.linkedin.com/in/ashish78754',
       color: 'hover:text-blue-400',
     },
     {
       icon: Github,
-      href: 'https://github.com/ashishkumar78754',
+      href: 'https://github.com/ashish78754',
       color: 'hover:text-white',
     },
     {
