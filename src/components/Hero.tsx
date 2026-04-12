@@ -91,8 +91,8 @@ const Hero = () => {
             className="flex justify-center gap-8"
           >
             {[
-              { icon: Github, href: "https://github.com/ashishkumar78754" },
-              { icon: Linkedin, href: "https://www.linkedin.com/in/ashish-kumar-b5576827a" },
+              { icon: Github, href: "https://github.com/ashish78754" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/ashish78754" },
               { icon: Mail, href: "mailto:ashishkumar78754@gmail.com" }
             ].map((social, i) => (
               <a
