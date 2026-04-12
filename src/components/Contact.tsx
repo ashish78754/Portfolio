@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  FiMail,
-  FiPhone,
-  FiMapPin,
-  FiLinkedin,
-  FiGithub,
-  FiSend,
-  FiUser,
-  FiMessageSquare,
-} from 'react-icons/fi';
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Github,
+  Send,
+  User,
+  MessageSquare,
+} from 'lucide-react';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -53,118 +53,142 @@ const Contact: React.FC = () => {
 
   const contactInfo = [
     {
-      icon: FiMail,
+      icon: Mail,
       label: 'Email',
       value: 'ashishkumar78754@gmail.com',
       href: 'mailto:ashishkumar78754@gmail.com',
-      color: 'from-red-500 to-pink-500',
+      color: 'text-red-400',
+      bg: 'bg-red-500/10',
     },
     {
-      icon: FiPhone,
+      icon: Phone,
       label: 'Phone',
       value: '+91 7355239943',
       href: 'tel:+917355239943',
-      color: 'from-green-500 to-teal-500',
+      color: 'text-emerald-400',
+      bg: 'bg-emerald-500/10',
     },
     {
-      icon: FiMapPin,
+      icon: MapPin,
       label: 'Location',
       value: 'Kanpur, Uttar Pradesh, India',
       href: '#',
-      color: 'from-blue-500 to-indigo-500',
+      color: 'text-blue-400',
+      bg: 'bg-blue-500/10',
     },
   ];
 
   const socialLinks = [
     {
-      icon: FiLinkedin,
+      icon: Linkedin,
       href: 'https://www.linkedin.com/in/ashish-kumar-b5576827a',
-      label: 'LinkedIn',
+      color: 'hover:text-blue-400',
     },
     {
-      icon: FiGithub,
+      icon: Github,
       href: 'https://github.com/ashishkumar78754',
-      label: 'GitHub',
+      color: 'hover:text-white',
     },
     {
-      icon: FiMail,
+      icon: Mail,
       href: 'mailto:ashishkumar78754@gmail.com',
-      label: 'Email',
+      color: 'hover:text-red-400',
     },
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    },
+  };
+
   return (
-    <section id="contact" className="py-20 bg-gray-50 dark:bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 relative">
+      <div className="absolute top-1/2 right-0 w-[600px] h-[600px] bg-indigo-600/5 rounded-full blur-[150px] pointer-events-none" />
+      
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        className="max-w-7xl mx-auto relative z-10"
+      >
         {/* Heading */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
-            Get In Touch
+        <motion.div variants={itemVariants} className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-black text-white mb-4 tracking-tight">
+            Get In <span className="text-gradient">Touch</span>
           </h2>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
+          <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto rounded-full mb-6" />
+          <p className="text-lg text-slate-400 font-light max-w-2xl mx-auto">
             Let’s talk about projects, opportunities, or ideas 🚀
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Contact Form */}
-          <motion.div
-            className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border dark:border-gray-700"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
-              <FiMessageSquare className="mr-3 text-blue-600" />
+          <motion.div variants={itemVariants} className="glass p-8 rounded-3xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 blur-3xl rounded-full" />
+            <h3 className="text-2xl font-bold text-white mb-8 flex items-center relative z-10">
+              <div className="bg-cyan-500/10 p-2.5 rounded-lg mr-4">
+                <MessageSquare className="text-cyan-400 cursor-default" size={24} />
+              </div>
               Send a Message
             </h3>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
               <div>
-                <label className="block text-sm mb-2 text-gray-600 dark:text-gray-300">
+                <label className="block text-sm font-medium mb-2 text-slate-300 ml-1">
                   Full Name
                 </label>
-                <div className="relative">
-                  <FiUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within:text-cyan-400 transition-colors">
+                    <User size={18} />
+                  </div>
                   <input
                     type="text"
                     name="name"
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full pl-10 py-3 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                    placeholder="Your name"
+                    className="w-full pl-12 py-3.5 rounded-xl border border-slate-700/50 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all backdrop-blur-sm"
+                    placeholder="John Doe"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm mb-2 text-gray-600 dark:text-gray-300">
-                  Email
+                <label className="block text-sm font-medium mb-2 text-slate-300 ml-1">
+                  Email Address
                 </label>
-                <div className="relative">
-                  <FiMail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500 group-focus-within:text-cyan-400 transition-colors">
+                    <Mail size={18} />
+                  </div>
                   <input
                     type="email"
                     name="email"
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full pl-10 py-3 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full pl-12 py-3.5 rounded-xl border border-slate-700/50 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all backdrop-blur-sm"
                     placeholder="you@example.com"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm mb-2 text-gray-600 dark:text-gray-300">
+                <label className="block text-sm font-medium mb-2 text-slate-300 ml-1">
                   Message
                 </label>
                 <textarea
@@ -173,45 +197,52 @@ const Contact: React.FC = () => {
                   rows={5}
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full py-3 px-4 rounded-lg border dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                  placeholder="Write your message..."
+                  className="w-full py-3.5 px-4 rounded-xl border border-slate-700/50 bg-slate-800/50 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all backdrop-blur-sm resize-none"
+                  placeholder="Write your message here..."
                 />
               </div>
 
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold flex justify-center items-center gap-2"
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
+                className="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-xl font-bold tracking-wide flex justify-center items-center gap-2 hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] disabled:opacity-70 disabled:cursor-not-allowed transition-shadow"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
-                {isSubmitting ? 'Sending...' : <><FiSend /> Send Message</>}
+                {isSubmitting ? (
+                  <span className="flex items-center gap-2">
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    Sending...
+                  </span>
+                ) : (
+                  <>
+                    <Send size={18} />
+                    Send Message
+                  </>
+                )}
               </motion.button>
             </form>
           </motion.div>
 
           {/* Contact Info */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             {contactInfo.map((info, i) => (
               <motion.a
                 key={i}
                 href={info.href}
-                className="flex items-center p-5 bg-white dark:bg-gray-800 rounded-xl shadow border dark:border-gray-700"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                viewport={{ once: true }}
+                className="flex items-center p-6 glass glass-hover rounded-2xl group"
+                variants={itemVariants}
+                // @ts-ignore (external link config)
+                target={info.href.startsWith('mailto') || info.href.startsWith('tel') ? undefined : "_blank"}
               >
-                <div
-                  className={`p-3 rounded-lg bg-gradient-to-r ${info.color} mr-4`}
-                >
-                  <info.icon className="text-white" />
+                <div className={`p-4 rounded-xl ${info.bg} mr-6 group-hover:scale-110 transition-transform duration-300`}>
+                  <info.icon className={info.color} size={28} />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900 dark:text-white">
+                  <h4 className="font-bold text-white text-lg tracking-wide mb-1">
                     {info.label}
                   </h4>
-                  <p className="text-gray-600 dark:text-gray-300">
+                  <p className="text-slate-400 font-light">
                     {info.value}
                   </p>
                 </div>
@@ -219,23 +250,23 @@ const Contact: React.FC = () => {
             ))}
 
             {/* Social Links */}
-            <div className="flex gap-4">
+            <motion.div variants={itemVariants} className="flex gap-4 pt-6">
               {socialLinks.map((social, i) => (
                 <motion.a
                   key={i}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.1 }}
-                  className="w-12 h-12 flex items-center justify-center bg-gray-200 dark:bg-gray-700 rounded-lg"
+                  whileHover={{ scale: 1.1, translateY: -5 }}
+                  className={`w-14 h-14 flex items-center justify-center glass rounded-xl text-slate-400 ${social.color} transition-colors`}
                 >
-                  <social.icon className="text-xl text-gray-700 dark:text-white" />
+                  <social.icon size={26} />
                 </motion.a>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
